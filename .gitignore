@@ -1,0 +1,8 @@
+checkpoints/
+saved_weights/
+*.pth
+*.zip
+*.taco
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
