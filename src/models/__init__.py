@@ -1,2 +1,2 @@
-from .generator import Generator, Res_block, DSConv, CoordAtt
+from .generator import Generator, ResBlock, DSConv, CoordAtt
 from .discriminator import Discriminator, SeparableConvBlock
