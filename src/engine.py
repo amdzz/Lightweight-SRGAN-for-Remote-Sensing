@@ -65,6 +65,9 @@ def pretrain(generator, train_loader, val_loader, criterion, optimizer,
         scheduler.step(avg_val_loss)
 
     if save_path is not None:
+        save_dir = os.path.dirname(save_path)
+        if save_dir:
+            os.makedirs(save_dir, exist_ok=True)
         torch.save(generator.state_dict(), save_path)
         print(f"Pre-training finished. Saved generator weights to {save_path}")
 
