@@ -1,5 +1,7 @@
-checkpoints/
-saved_weights/
+checkpoints/*
+!checkpoints/.gitkeep
+saved_weights/*
+!saved_weights/.gitkeep
 *.pth
 *.zip
 *.taco
