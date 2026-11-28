@@ -1,3 +1,4 @@
+import os
 import random
 import numpy as np
 import torch
@@ -6,10 +7,15 @@ from torch.utils.data import Subset, DataLoader
 def load_sen2naip_dataset(local_dir="."):
     from huggingface_hub import hf_hub_download
     import tacoreader
-
-    hf_hub_download("tacofoundation/SEN2NAIPv2", "sen2naipv2-crosssensor.taco",
-                     repo_type="dataset", local_dir=local_dir)
-    dataset = tacoreader.load("sen2naipv2-crosssensor.taco")
+    
+    taco_filename = "sen2naipv2-crosssensor.taco"
+    hf_hub_download(
+        "tacofoundation/SEN2NAIPv2",
+        taco_filename,
+        repo_type="dataset",
+        local_dir=local_dir,
+    )
+    dataset = tacoreader.load(os.path.join(local_dir, taco_filename))
     return dataset
 
 def create_splits(raw_dataset, dataset_class, subset_size=4500, random_seed=42,
