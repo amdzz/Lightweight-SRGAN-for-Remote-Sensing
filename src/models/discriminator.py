@@ -1,5 +1,5 @@
 import torch.nn as nn
-from generator import DSConv
+from .generator import DSConv
 
 class SeparableConvBlock(nn.Module):
     """
