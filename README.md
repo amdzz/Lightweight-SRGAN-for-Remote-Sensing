@@ -13,10 +13,10 @@
   </tr>
   <tr>
     <td align="center">
-      <img src="out%201.png" alt="Before: Sentinel-2 Low-Resolution Input" width="100%" />
+      <img src="resource/out%201.png" alt="Before: Sentinel-2 Low-Resolution Input" width="100%" />
     </td>
     <td align="center">
-      <img src="out%202.png" alt="After: Lightweight SRGAN 4x Super-Resolution Output" width="100%" />
+      <img src="resource/out%202.png" alt="After: Lightweight SRGAN 4x Super-Resolution Output" width="100%" />
     </td>
   </tr>
 </table>
