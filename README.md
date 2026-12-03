@@ -4,8 +4,6 @@
 
 ## Visual Comparison (4x Super-Resolution)
 
-> **Note:** GitHub Markdown strips interactive JavaScript/HTML range sliders for security, so `out 1.png` (before) and `out 2.png` (after) are displayed side-by-side below.
-
 <table>
   <tr>
     <th width="50%">Before — Sentinel-2 LR Input</th>
@@ -23,19 +21,9 @@
 
 ---
 
-## Key Features
-
-- **Parameter-Efficient Generator (`0.51M` params):** Replaces standard residual convolutions with Depthwise-Separable Convolutions (`DSConv`) and Coordinate Attention (`CoordAtt`) across 16 `ResBlock`s, followed by two 2x `PixelShuffle` upsampling stages and `Tanh` output in `[-1, 1]`.
-- **Compact Discriminator (`1.14M` params):** Uses `SeparableConvBlock` strided downsampling with `AdaptiveAvgPool2d` and a two-layer MLP logit head (`BCEWithLogitsLoss`).
-- **Cross-Sensor Histogram Matching:** `SEN2NAIPDataset` reads 3-band GeoTIFF patches via `rasterio`, aligns HR NAIP colors to LR Sentinel-2 inputs using `skimage.exposure.match_histograms`, and scales digital numbers (`DN / 5000.0`) to `[-1, 1]`.
-- **Two-Stage Training Pipeline:** L1 pixel-loss generator pretraining (20 epochs) followed by adversarial GAN training combining pixel (`L1`), perceptual (`VGG19 features[:36]`), and adversarial losses, with checkpoint resume support.
-- **Geospatial & Blind Inference:** Supports sliding-window GeoTIFF super-resolution with reflect edge padding and updated affine geo-transforms, `.taco` sample visualization, paired bounding-box comparison figures, and no-reference blind evaluation (`PI`, `NIQE`).
-
----
-
 ## Architecture & Benchmark Summary
 
-Metrics below are from the 50-epoch `SEN2NAIPv2` experiment (`4,500`-sample deterministic subset: `3,600` train / `450` val / `450` test, `64x64` LR -> `256x256` HR) recorded in the original Colab T4 notebook:
+Metrics below are from the 50-epoch `SEN2NAIPv2` experiment (`4,500`-sample deterministic subset: `3,600` train / `450` val / `450` test, `64x64` LR -> `256x256` HR) :
 
 | Component / Split | Metric | Result |
 | :--- | :--- | :--- |
@@ -85,8 +73,6 @@ cd <repo-folder>
 pip install -r requirements.txt
 ```
 
-> **Note:** On the first run, `load_sen2naip_dataset()` downloads `sen2naipv2-crosssensor.taco` from `tacofoundation/SEN2NAIPv2` on Hugging Face via `huggingface_hub` and `tacoreader`.
-
 ---
 
 ## Usage
@@ -112,11 +98,8 @@ python train.py --config configs/sen2naip.yaml --skip-pretrain
 python train.py --config configs/sen2naip.yaml --eval-only --weights ./saved_weight/generator_final.pth
 ```
 
-### 2. Interactive Notebook (`run_SEN2NAIP.ipynb`)
 
-Open [run_SEN2NAIP.ipynb](run_SEN2NAIP.ipynb) in Jupyter or Google Colab to run step-by-step sanity checks, `torchsummary` inspection, training, qualitative visualizations, `.taco` / GeoTIFF inference, bounding-box figure exports, and `thop` profiling.
-
-### 3. GeoTIFF Inference in Python
+### 2. GeoTIFF Inference in Python
 
 ```python
 import torch
