@@ -1,6 +1,6 @@
 # Lightweight-SRGAN-for-Remote-Sensing
 
-4x single-image super-resolution for Sentinel-2 satellite imagery, built with Depthwise-Separable Convolutions (`DSConv`), Coordinate Attention (`CoordAtt`), and a modular PyTorch training and geospatial inference pipeline trained on cross-sensor `SEN2NAIPv2` data.
+4x single-image super-resolution for Sentinel-2 satellite imagery, built with Depthwise-Separable Convolutions and Coordinate Attention trained on cross-sensor `SEN2NAIPv2` data.
 
 ## Visual Comparison (4x Super-Resolution)
 
